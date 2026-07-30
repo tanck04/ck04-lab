@@ -1,0 +1,52 @@
+/*
+ * Design tokens. Placeholder values for the bootstrap milestone — the
+ * technical-artist owns this file and will replace these with the palette,
+ * type scale and spacing ramp from docs/visual-language.md.
+ */
+:root {
+  color-scheme: dark light;
+
+  /* Surfaces */
+  --ck-bg: #0e1013;
+  --ck-surface: #161a1f;
+  --ck-surface-raised: #1e242b;
+  --ck-border: #2a323b;
+
+  /* Text */
+  --ck-text: #e8ecf1;
+  --ck-text-muted: #9aa6b2;
+
+  /* Accent — single restrained accent per visual-language.md */
+  --ck-accent: #5db8a6;
+  --ck-accent-contrast: #08120f;
+
+  /* Focus */
+  --ck-focus: #7fd4ff;
+
+  /* Spacing ramp */
+  --ck-space-1: 0.25rem;
+  --ck-space-2: 0.5rem;
+  --ck-space-3: 0.75rem;
+  --ck-space-4: 1rem;
+  --ck-space-6: 1.5rem;
+  --ck-space-8: 2rem;
+  --ck-space-12: 3rem;
+
+  /* Measure */
+  --ck-measure: 68ch;
+  --ck-radius: 6px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ck-bg: #f7f8fa;
+    --ck-surface: #ffffff;
+    --ck-surface-raised: #ffffff;
+    --ck-border: #d8dee6;
+    --ck-text: #14181d;
+    --ck-text-muted: #55606c;
+    --ck-accent: #1d7a68;
+    --ck-accent-contrast: #ffffff;
+    --ck-focus: #0b6ea8;
+  }
+}

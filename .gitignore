@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-e2e/
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Caches
+.npm
+.eslintcache
+.cache
+.temp
+
+# Editors / OS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Temporary scaffold directory (removed after bootstrap)
+bootstrap/
+
+# NOTE: .claude/, docs/, CLAUDE.md and README.md are intentionally NOT ignored.
+# They are the project's contract documents and must be tracked so that
+# agent worktrees check out with the instructions they depend on.

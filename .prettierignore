@@ -1,0 +1,19 @@
+dist
+dist-e2e
+bootstrap
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+worker-configuration.d.ts
+.wrangler
+
+# Contract documents are owned by the user and the experience-architect.
+# The formatter must not reflow them.
+CLAUDE.md
+README.md
+ARCHITECTURE.md
+REPOSTRUCTURE.md
+docs/
+.claude/

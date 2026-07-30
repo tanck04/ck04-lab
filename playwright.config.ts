@@ -1,0 +1,32 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const PORT = 4173;
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${PORT}`;
+
+export default defineConfig({
+  testDir: "./e2e",
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: process.env.CI ? "github" : "list",
+  use: {
+    baseURL,
+    trace: "on-first-retry",
+  },
+  projects: [
+    { name: "chromium-desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "webkit-desktop", use: { ...devices["Desktop Safari"] } },
+    { name: "chromium-phone", use: { ...devices["Pixel 7"] } },
+  ],
+  // Only start a local server when testing locally; when PLAYWRIGHT_BASE_URL is
+  // set we are testing a real deployment and must not shadow it.
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
+    : {
+        command: "npm run build:e2e && npx vite preview --port " + PORT,
+        port: PORT,
+        reuseExistingServer: !process.env.CI,
+        timeout: 180_000,
+      },
+});

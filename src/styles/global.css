@@ -1,0 +1,125 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ck-bg);
+  color: var(--ck-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  max-width: var(--ck-measure);
+}
+
+a {
+  color: var(--ck-accent);
+}
+
+/* Visible focus is non-negotiable — see CLAUDE.md completion requirements. */
+:focus-visible {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.ck-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: var(--ck-space-2) var(--ck-space-4);
+  background: var(--ck-accent);
+  color: var(--ck-accent-contrast);
+  z-index: 10;
+}
+
+.ck-skip-link:focus {
+  left: 0;
+}
+
+.ck-layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--ck-space-4);
+}
+
+.ck-header,
+.ck-footer {
+  border-block-end: 1px solid var(--ck-border);
+  padding-block: var(--ck-space-4);
+}
+
+.ck-footer {
+  border-block-end: none;
+  border-block-start: 1px solid var(--ck-border);
+  margin-block-start: auto;
+  color: var(--ck-text-muted);
+}
+
+.ck-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ck-main {
+  padding-block: var(--ck-space-8);
+}
+
+.ck-card-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--ck-space-4);
+}
+
+.ck-card {
+  border: 1px solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  padding: var(--ck-space-4);
+  background: var(--ck-surface);
+}
+
+/* Reduced motion is a first-class path, not an afterthought. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
