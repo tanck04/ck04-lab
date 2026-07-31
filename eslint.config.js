@@ -8,14 +8,20 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     ignores: [
-      "dist",
-      "dist-e2e",
+      // Git worktrees live under .claude/ and are separate checkouts with their
+      // own eslint.config.js. Linting into them reports another branch's code
+      // (and its build output) against this branch's rules.
+      ".claude/**",
+      // Anchored patterns only match at the config root, so nested build output
+      // needs the ** prefix.
+      "**/dist",
+      "**/dist-e2e",
       "bootstrap",
       "node_modules",
       "worker-configuration.d.ts",
-      "playwright-report",
-      "test-results",
-      "coverage",
+      "**/playwright-report",
+      "**/test-results",
+      "**/coverage",
     ],
   },
   {
