@@ -1,52 +1,88 @@
 /*
- * Design tokens. Placeholder values for the bootstrap milestone — the
- * technical-artist owns this file and will replace these with the palette,
- * type scale and spacing ramp from docs/visual-language.md.
+ * Design tokens — sourced directly from docs/visual-language.md §3, §6 and §10.
+ * Token names match that document so the contract and the code stay traceable.
+ *
+ * Fonts are declared as families with system fallbacks. No WOFF2 files are
+ * self-hosted yet: adding binary assets requires an ASSET_LICENSES.md entry
+ * (CLAUDE.md performance rules), which is deferred to the asset milestone.
  */
 :root {
-  color-scheme: dark light;
+  /* --- Neutral foundation (§3) --- */
+  --carbon-950: #090d12;
+  --graphite-900: #111820;
+  --slate-800: #1d2732;
+  --steel-650: #42505e;
+  --mist-200: #dce4e6;
+  --paper-100: #f2f0e9;
 
-  /* Surfaces */
-  --ck-bg: #0e1013;
-  --ck-surface: #161a1f;
-  --ck-surface-raised: #1e242b;
-  --ck-border: #2a323b;
+  /* --- Wing signals (§3). WSSS belongs to the Vision wing. --- */
+  --vision-cyan: #6adcf5;
+  /* Darkened Vision accent for light surfaces — the raw cyan does not carry
+     enough contrast against paper-100 for body text. */
+  --vision-cyan-ink: #0f5f75;
 
-  /* Text */
-  --ck-text: #e8ecf1;
-  --ck-text-muted: #9aa6b2;
+  /* --- Semantic signals (§3) --- */
+  --signal-success: #72dfa1;
+  --signal-warning: #ffc66d;
+  --signal-danger: #ff7474;
+  --signal-information: #72c7ff;
 
-  /* Accent — single restrained accent per visual-language.md */
-  --ck-accent: #5db8a6;
-  --ck-accent-contrast: #08120f;
+  /* --- Typography (§6): display / body / mono, max three families --- */
+  --ck-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ck-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ck-font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Focus */
-  --ck-focus: #7fd4ff;
-
-  /* Spacing ramp */
+  /* --- Spacing ramp --- */
   --ck-space-1: 0.25rem;
   --ck-space-2: 0.5rem;
   --ck-space-3: 0.75rem;
   --ck-space-4: 1rem;
-  --ck-space-6: 1.5rem;
-  --ck-space-8: 2rem;
-  --ck-space-12: 3rem;
+  --ck-space-5: 1.5rem;
+  --ck-space-6: 2rem;
+  --ck-space-7: 3rem;
+  --ck-space-8: 4rem;
 
-  /* Measure */
-  --ck-measure: 68ch;
+  /* --- Motion (§10). Ranges, not a mandate to animate everything. --- */
+  --ck-motion-fast: 150ms;
+  --ck-motion-standard: 260ms;
+  --ck-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* --- Form --- */
   --ck-radius: 6px;
+  --ck-measure: 66ch;
+  --ck-container: 68rem;
+  --ck-border-width: 1px;
+
+  /* --- Semantic surface roles: dark is the primary direction --- */
+  color-scheme: dark light;
+  --ck-bg: var(--carbon-950);
+  --ck-surface: var(--graphite-900);
+  --ck-surface-raised: var(--slate-800);
+  --ck-border: #22303d;
+  --ck-border-strong: var(--steel-650);
+  --ck-text: var(--mist-200);
+  --ck-text-muted: #90a0ae;
+  --ck-accent: var(--vision-cyan);
+  --ck-accent-ink: var(--carbon-950);
+  --ck-focus: var(--vision-cyan);
 }
 
+/*
+ * Light surfaces use the editorial paper palette (§3, §7). Accent shifts to the
+ * darkened Vision ink so link text keeps sufficient contrast.
+ */
 @media (prefers-color-scheme: light) {
   :root {
-    --ck-bg: #f7f8fa;
+    --ck-bg: var(--paper-100);
     --ck-surface: #ffffff;
     --ck-surface-raised: #ffffff;
-    --ck-border: #d8dee6;
-    --ck-text: #14181d;
-    --ck-text-muted: #55606c;
-    --ck-accent: #1d7a68;
-    --ck-accent-contrast: #ffffff;
-    --ck-focus: #0b6ea8;
+    --ck-border: #d9d5c9;
+    --ck-border-strong: #b3ad9c;
+    --ck-text: var(--graphite-900);
+    --ck-text-muted: #4d5a66;
+    --ck-accent: var(--vision-cyan-ink);
+    --ck-accent-ink: #ffffff;
+    --ck-focus: var(--vision-cyan-ink);
   }
 }

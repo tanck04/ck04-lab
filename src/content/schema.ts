@@ -1,10 +1,10 @@
 /**
  * Content schema. Every claim the site publishes must resolve to an Evidence
  * entry — this is the mechanical enforcement of the truth rules in
- * docs/vision.md and .claude/skills/exhibit-builder/SKILL.md.
+ * docs/vision.md §5.5 and .claude/skills/exhibit-builder/SKILL.md.
  *
- * Anything the source material flags as unresolved is marked
- * `needsVerification: true` and must be excluded from production output.
+ * Anything the source material itself flags as unresolved is marked
+ * `needsVerification: true` and must never be published as a finding.
  */
 
 export interface Evidence {
@@ -19,11 +19,25 @@ export interface Evidence {
 
 export interface Metric {
   label: string;
-  /** Pre-formatted for display, e.g. "0.817". Tabular numerals. */
+  /** Pre-formatted for display, e.g. "0.817". Rendered with tabular numerals. */
   value: string;
   unit?: string;
+  /** Optional second measure shown beside the primary one. */
+  secondaryValue?: string;
+  secondaryUnit?: string;
+  /** Short qualifier, e.g. "upper bound" or "regression". Never colour alone. */
+  note?: string;
+  /** Draws the eye to the rows that carry the argument. */
+  highlight?: boolean;
   /** Must match an Evidence.id on the same project. */
   evidenceId: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+  /** Describes the artifact type so the link text is never bare. */
+  kind: "repository" | "report" | "notebook" | "other";
 }
 
 export interface Project {
@@ -32,15 +46,23 @@ export interface Project {
   /** One line, plain language, no superlatives. */
   summary: string;
   year: string;
+  /** Short course/context line, e.g. "CS484 Project 8". */
+  context?: string;
+  /** The question the work set out to answer. */
+  researchQuestion: string;
+  /** How the work was done — ordered, plain prose. */
+  approach: string[];
   /** Distinguishes individual work from group work. Required — never implied. */
   contribution: string;
   /** Present when the project has collaborators. */
   collaborators?: string[];
   tags: string[];
-  repoUrl?: string;
   metrics: Metric[];
+  /** What went wrong and why. Treated as evidence of maturity, not hidden. */
+  failureAnalysis: string[];
   /** Limitations and caveats. Published alongside the metrics, never hidden. */
   caveats: string[];
+  links: ProjectLink[];
   evidence: Evidence[];
   /** True once a 3D exhibit exists for this project. */
   hasExhibit: boolean;
@@ -55,8 +77,8 @@ export function findEvidence(
 }
 
 /**
- * Returns the ids of every metric whose evidence is missing. A non-empty result
- * is a build failure — see scripts/check-content-claims.ts (added in slice 1).
+ * Returns the labels of every metric whose evidence is missing. A non-empty
+ * result is a content bug and is asserted against in the unit tests.
  */
 export function findDanglingClaims(project: Project): string[] {
   return project.metrics
@@ -70,4 +92,9 @@ export function publishableMetrics(project: Project): Metric[] {
     const evidence = findEvidence(project, m.evidenceId);
     return evidence !== undefined && evidence.needsVerification !== true;
   });
+}
+
+/** Evidence the source flags as unresolved. Shown as open questions, not results. */
+export function unresolvedEvidence(project: Project): Evidence[] {
+  return project.evidence.filter((e) => e.needsVerification === true);
 }

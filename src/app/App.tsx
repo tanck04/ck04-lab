@@ -9,7 +9,7 @@ export default function App() {
         Skip to main content
       </a>
       <SiteHeader />
-      <main id="main" className="ck-main">
+      <main id="main" className="ck-main" tabIndex={-1}>
         <div className="ck-container">
           <Outlet />
         </div>

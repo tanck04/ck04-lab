@@ -1,5 +1,7 @@
 @import "./tokens.css";
 
+/* ---------------------------------------------------------------- reset -- */
+
 *,
 *::before,
 *::after {
@@ -8,56 +10,88 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background: var(--ck-bg);
   color: var(--ck-text);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  line-height: 1.6;
+  font-family: var(--ck-font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ----------------------------------------------------------- typography -- */
 
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  font-family: var(--ck-font-display);
+  line-height: 1.15;
   text-wrap: balance;
+  font-weight: 600;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.05rem;
 }
 
 p {
   max-width: var(--ck-measure);
+  margin: 0;
 }
 
 a {
   color: var(--ck-accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color var(--ck-motion-fast) var(--ck-ease-out);
 }
 
-/* Visible focus is non-negotiable — see CLAUDE.md completion requirements. */
+a:hover {
+  color: var(--ck-text);
+}
+
+/* Visible focus is a completion requirement (CLAUDE.md). */
 :focus-visible {
   outline: 2px solid var(--ck-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 2px;
 }
 
-.ck-skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  padding: var(--ck-space-2) var(--ck-space-4);
-  background: var(--ck-accent);
-  color: var(--ck-accent-contrast);
-  z-index: 10;
+/* Small technical annotation (§7 "small technical annotations"). */
+.ck-label {
+  font-family: var(--ck-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ck-text-muted);
+  margin: 0;
 }
 
-.ck-skip-link:focus {
-  left: 0;
+.ck-lede {
+  font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.15rem);
+  color: var(--ck-text);
 }
+
+.ck-muted {
+  color: var(--ck-text-muted);
+}
+
+/* ---------------------------------------------------------------- shell -- */
 
 .ck-layout {
   min-height: 100dvh;
@@ -67,59 +101,329 @@ a {
 
 .ck-container {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--ck-container);
   margin-inline: auto;
   padding-inline: var(--ck-space-4);
 }
 
-.ck-header,
-.ck-footer {
-  border-block-end: 1px solid var(--ck-border);
+.ck-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  padding: var(--ck-space-2) var(--ck-space-4);
+  background: var(--ck-accent);
+  color: var(--ck-accent-ink);
+  font-weight: 600;
+  border-radius: 0 0 var(--ck-radius) 0;
+}
+
+.ck-skip-link:focus {
+  left: 0;
+}
+
+.ck-header {
+  border-block-end: var(--ck-border-width) solid var(--ck-border);
   padding-block: var(--ck-space-4);
 }
 
-.ck-footer {
-  border-block-end: none;
-  border-block-start: 1px solid var(--ck-border);
-  margin-block-start: auto;
-  color: var(--ck-text-muted);
+.ck-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-3) var(--ck-space-5);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ck-header__mark {
+  font-family: var(--ck-font-display);
+  font-weight: 600;
+  color: var(--ck-text);
+  text-decoration: none;
+  font-size: 1rem;
 }
 
 .ck-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ck-space-4);
+  gap: var(--ck-space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.ck-nav a {
+  color: var(--ck-text-muted);
+  text-decoration: none;
+  padding-block: var(--ck-space-1);
+  border-block-end: 2px solid transparent;
+}
+
+.ck-nav a:hover {
+  color: var(--ck-text);
+}
+
+/* Current page is marked by colour AND a rule AND aria-current — never colour
+   alone (visual-language.md §3). */
+.ck-nav a[aria-current="page"] {
+  color: var(--ck-text);
+  border-block-end-color: var(--ck-accent);
+}
+
+.ck-main {
+  padding-block: var(--ck-space-7) var(--ck-space-8);
+  flex: 1;
+}
+
+.ck-footer {
+  border-block-start: var(--ck-border-width) solid var(--ck-border);
+  padding-block: var(--ck-space-5);
+  color: var(--ck-text-muted);
+  font-size: 0.9rem;
+}
+
+.ck-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-5);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.ck-main {
-  padding-block: var(--ck-space-8);
+/* --------------------------------------------------------------- blocks -- */
+
+.ck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-4);
+}
+
+.ck-stack--wide {
+  gap: var(--ck-space-7);
+}
+
+.ck-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-3);
+}
+
+/* One primary action only (§7). */
+.ck-button {
+  display: inline-block;
+  padding: var(--ck-space-3) var(--ck-space-5);
+  background: var(--ck-accent);
+  color: var(--ck-accent-ink);
+  border: var(--ck-border-width) solid var(--ck-accent);
+  border-radius: var(--ck-radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--ck-motion-fast) var(--ck-ease-out),
+    color var(--ck-motion-fast) var(--ck-ease-out);
+}
+
+.ck-button:hover {
+  background: transparent;
+  color: var(--ck-accent);
+}
+
+.ck-button--secondary {
+  background: transparent;
+  color: var(--ck-text);
+  border-color: var(--ck-border-strong);
+}
+
+.ck-button--secondary:hover {
+  background: transparent;
+  color: var(--ck-accent);
+  border-color: var(--ck-accent);
+}
+
+.ck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-3);
+  align-items: center;
 }
 
 .ck-card-list {
   list-style: none;
   padding: 0;
+  margin: 0;
   display: grid;
   gap: var(--ck-space-4);
 }
 
 .ck-card {
-  border: 1px solid var(--ck-border);
+  border: var(--ck-border-width) solid var(--ck-border);
   border-radius: var(--ck-radius);
-  padding: var(--ck-space-4);
+  padding: var(--ck-space-5);
+  background: var(--ck-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-3);
+  transition: border-color var(--ck-motion-fast) var(--ck-ease-out);
+}
+
+.ck-card:hover {
+  border-color: var(--ck-border-strong);
+}
+
+.ck-card h2,
+.ck-card h3 {
+  font-size: 1.15rem;
+}
+
+.ck-card a {
+  text-decoration: none;
+}
+
+.ck-card a:hover {
+  text-decoration: underline;
+}
+
+.ck-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ck-tags li {
+  font-family: var(--ck-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ck-text-muted);
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 999px;
+  padding: 0.15rem var(--ck-space-3);
+}
+
+/* Quiet panel surface for caveats and status (§7). Uses a left rule plus a
+   heading, so meaning never rests on colour alone. */
+.ck-note {
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-inline-start: 3px solid var(--ck-border-strong);
+  border-radius: var(--ck-radius);
+  padding: var(--ck-space-4) var(--ck-space-5);
   background: var(--ck-surface);
 }
 
-/* Reduced motion is a first-class path, not an afterthought. */
+.ck-note--caution {
+  border-inline-start-color: var(--signal-warning);
+}
+
+/* ---------------------------------------------------------------- table -- */
+
+.ck-table-scroll {
+  overflow-x: auto;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: var(--ck-radius);
+}
+
+.ck-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 34rem;
+  font-size: 0.92rem;
+}
+
+.ck-table caption {
+  text-align: start;
+  padding: var(--ck-space-4) var(--ck-space-5);
+  color: var(--ck-text-muted);
+  font-size: 0.85rem;
+  border-block-end: var(--ck-border-width) solid var(--ck-border);
+}
+
+.ck-table th,
+.ck-table td {
+  text-align: start;
+  padding: var(--ck-space-3) var(--ck-space-5);
+  border-block-end: var(--ck-border-width) solid var(--ck-border);
+  vertical-align: baseline;
+}
+
+.ck-table tbody tr:last-child th,
+.ck-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.ck-table thead th {
+  font-family: var(--ck-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ck-text-muted);
+  font-weight: 500;
+}
+
+.ck-table tbody th {
+  font-weight: 400;
+  color: var(--ck-text);
+}
+
+/* Metrics use tabular numerals (visual-language.md §6). */
+.ck-num {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Marks the row a visitor should read first — reinforced by a text badge, not
+   colour alone. */
+.ck-table tr[data-highlight="true"] td,
+.ck-table tr[data-highlight="true"] th {
+  background: color-mix(in srgb, var(--ck-accent) 8%, transparent);
+}
+
+.ck-badge {
+  font-family: var(--ck-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ck-text-muted);
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  border-radius: 3px;
+  padding: 0.05rem 0.4rem;
+  margin-inline-start: var(--ck-space-2);
+  white-space: nowrap;
+}
+
+.ck-prose-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  max-width: var(--ck-measure);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-2);
+}
+
+/* ------------------------------------------------------------ responsive -- */
+
+@media (min-width: 40rem) {
+  .ck-card-list--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------- reduced motion -- */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
