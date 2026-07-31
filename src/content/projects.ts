@@ -146,7 +146,7 @@ export const WSSS: Project = {
     },
   ],
 
-  hasExhibit: false,
+  hasExhibit: true,
 };
 
 export const PROJECTS: Project[] = [WSSS];

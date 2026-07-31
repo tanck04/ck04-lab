@@ -8,7 +8,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Capped deliberately. The default (half the cores — 8 here) oversubscribes
+  // the GPU once the facility specs run: each test creates a real WebGL2
+  // context across three browser projects, and under that load pure-DOM specs
+  // in shell.spec.ts start timing out at 20s+ despite passing in ~0.5s on
+  // their own. This is a resource limit, not a speed preference.
+  workers: process.env.CI ? 1 : 3,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,

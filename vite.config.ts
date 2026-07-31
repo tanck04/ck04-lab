@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 /**
- * Two build modes (see docs/adr/0006-production-vs-e2e-artifacts.md):
+ * Two build modes (see docs/adr/0001-bootstrap-decisions.md):
  *
  *   vite build              → production. __E2E__ is the literal `false`, so the
  *                             Playwright state bridge is dead-code-eliminated and
