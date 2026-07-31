@@ -22,7 +22,14 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       // Only directories that currently exist. Extend this as the pure-module
       // layers (contracts, input, experience maths) are actually written.
-      include: ["src/platform/**", "src/content/**"],
+      include: [
+        "src/platform/**",
+        "src/content/**",
+        "src/contracts/**",
+        "src/input/**",
+        "src/state/**",
+        "src/experience/**",
+      ],
     },
   },
 });

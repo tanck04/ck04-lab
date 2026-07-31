@@ -239,15 +239,28 @@ describe("facility route", () => {
     ).toHaveAttribute("href", "/projects/wsss");
   });
 
-  it("renders the placeholder when the probe reports support", () => {
+  it("renders the entry gate when the probe reports support, without starting the 3D chunk", () => {
     mockDetectWebGL2.mockReturnValue("supported");
 
     renderAt("/facility");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /^facility$/i }),
+      screen.getByRole("heading", { level: 1, name: /enter the facility/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /device check/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /enter facility/i })).toBeInTheDocument();
+    // The entry card is plain HTML; the 3D mount only appears after the click.
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("keeps the normal projects route reachable from the entry gate", () => {
+    mockDetectWebGL2.mockReturnValue("supported");
+
+    renderAt("/facility");
+
+    expect(screen.getAllByRole("link", { name: /view projects/i })[0]).toHaveAttribute(
+      "href",
+      "/projects",
+    );
   });
 });
 

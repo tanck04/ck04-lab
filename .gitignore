@@ -53,6 +53,15 @@ Thumbs.db
 # Temporary scaffold directory (removed after bootstrap)
 bootstrap/
 
-# NOTE: .claude/, docs/, CLAUDE.md and README.md are intentionally NOT ignored.
-# They are the project's contract documents and must be tracked so that
-# agent worktrees check out with the instructions they depend on.
+# Agent git worktrees. These are separate checkouts of other branches that
+# happen to live inside this one, so they must never be staged here — their
+# contents belong to their own branch and are merged, not committed from main.
+.claude/worktrees/
+
+# Machine-local Claude Code settings (shared settings.json stays tracked).
+.claude/settings.local.json
+
+# NOTE: the rest of .claude/, plus docs/, CLAUDE.md and README.md, are
+# intentionally NOT ignored. They are the project's contract documents and must
+# be tracked so that agent worktrees check out with the instructions they
+# depend on.
