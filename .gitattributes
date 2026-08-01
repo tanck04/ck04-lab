@@ -1,0 +1,35 @@
+# Normalise line endings.
+#
+# Without this, Git for Windows (core.autocrlf=true) checks files out as CRLF
+# while Prettier defaults to endOfLine: "lf", so `npm run format:check` fails
+# on every file of a fresh clone. Pinning eol=lf keeps the working tree and the
+# repository in agreement on every platform.
+* text=auto eol=lf
+
+# Lockfiles are generated; keep them out of diffs and merges.
+package-lock.json -diff linguist-generated
+
+# Binary assets, so Git never attempts line-ending or diff conversion on them.
+# None are tracked yet — these are in place before the first asset lands.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.glb binary
+*.gltf binary
+*.ktx2 binary
+*.hdr binary
+*.exr binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
