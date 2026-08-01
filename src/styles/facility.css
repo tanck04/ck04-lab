@@ -1,0 +1,441 @@
+/*
+ * Facility layout.
+ *
+ * The 3D scene and its HUD were previously unstyled, so the Canvas rendered at
+ * its intrinsic size in normal document flow and the overlay stacked BENEATH
+ * it rather than over it. Role- and attribute-based tests could not see this,
+ * because roles resolve perfectly well in document flow — it was only visible
+ * in a screenshot.
+ *
+ * The stage keeps the site header and footer on screen deliberately: the
+ * escape hatch back to the conventional portfolio must never disappear
+ * (docs/vision.md §5.4, interaction-contracts.md §15).
+ */
+
+.ck-facility-stage {
+  position: relative;
+  width: 100%;
+  /* Tall enough to feel like a room, never taller than the viewport minus the
+     surrounding chrome. */
+  height: clamp(24rem, 72vh, 54rem);
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  overflow: hidden;
+  /* The facility is the dark near-future environment of visual-language.md §3
+     regardless of the page theme, so the greybox never reads as a letterboxed
+     video on a light surface.
+
+     The semantic tokens are re-pointed at their dark values for the whole
+     subtree. Setting only background/color left every descendant — buttons,
+     labels, notes — resolving --ck-text against the LIGHT theme, which made
+     secondary buttons dark-on-dark and effectively invisible. */
+  background: var(--carbon-950);
+  --ck-bg: var(--carbon-950);
+  --ck-surface: var(--graphite-900);
+  --ck-surface-raised: var(--slate-800);
+  --ck-border: #22303d;
+  --ck-border-strong: var(--steel-650);
+  --ck-text: var(--mist-200);
+  --ck-text-muted: #9aabb8;
+  --ck-accent: var(--vision-cyan);
+  --ck-accent-ink: var(--carbon-950);
+  --ck-focus: var(--vision-cyan);
+  color: var(--ck-text);
+}
+
+/* The entry gate is ordinary prose, so it needs the readable padding the
+   scene itself does not. */
+.ck-facility-stage:has(> .ck-stack) {
+  height: auto;
+  background: transparent;
+  color: inherit;
+  border: none;
+  overflow: visible;
+}
+
+.ck-experience-shell {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* R3F sizes the canvas from its parent; without this it falls back to an
+   intrinsic 300x150. */
+.ck-experience-shell > canvas,
+.ck-experience-shell canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* ------------------------------------------------------------- overlay -- */
+
+.ck-facility-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-areas:
+    "prompt  corner"
+    "panel   panel";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr auto;
+  gap: var(--ck-space-3);
+  padding: var(--ck-space-4);
+  /* The overlay is a pass-through layer: only its actual controls capture
+     input, so dragging the scanner through a gap still reaches the canvas. */
+  pointer-events: none;
+}
+
+.ck-facility-overlay > * {
+  pointer-events: auto;
+}
+
+.ck-facility-overlay__corner {
+  grid-area: corner;
+  justify-self: end;
+}
+
+/*
+ * The container stays mounted whether or not a prompt exists: an aria-live
+ * region must already be in the DOM for a later change to be announced. So the
+ * chip styling lives on the inner span, otherwise an empty pill floats over the
+ * scene whenever nothing is interactable.
+ */
+.ck-interaction-prompt {
+  grid-area: prompt;
+  align-self: start;
+  justify-self: start;
+  pointer-events: none;
+}
+
+.ck-interaction-prompt span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ck-space-2);
+  padding: var(--ck-space-2) var(--ck-space-4);
+  border-radius: var(--ck-radius);
+  background: color-mix(in srgb, var(--carbon-950) 82%, transparent);
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  color: var(--ck-text);
+  font-size: 0.9rem;
+}
+
+.ck-interaction-prompt kbd {
+  font-family: var(--ck-font-mono);
+  font-size: 0.78rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  background: var(--ck-surface-raised);
+}
+
+/* --------------------------------------------------------------- panel -- */
+
+.ck-wsss-panel {
+  grid-area: panel;
+  align-self: end;
+  justify-self: start;
+  width: min(30rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-3);
+  padding: var(--ck-space-4);
+  border-radius: var(--ck-radius);
+  background: color-mix(in srgb, var(--carbon-950) 88%, transparent);
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  color: var(--mist-200);
+  font-size: 0.92rem;
+}
+
+.ck-wsss-panel .ck-note {
+  background: color-mix(in srgb, var(--slate-800) 70%, transparent);
+  border-color: var(--steel-650);
+  padding: var(--ck-space-3) var(--ck-space-4);
+}
+
+.ck-wsss-panel .ck-lede {
+  font-size: 0.95rem;
+  color: var(--mist-200);
+}
+
+.ck-wsss-panel__metric {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-1);
+}
+
+.ck-wsss-panel__metric dt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ck-space-2);
+  color: var(--ck-text-muted);
+  font-size: 0.85rem;
+}
+
+.ck-wsss-panel__metric dd {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--vision-cyan);
+}
+
+/* Buttons previously overlapped because nothing established a row with gaps. */
+.ck-wsss-panel .ck-actions {
+  gap: var(--ck-space-2);
+}
+
+.ck-wsss-panel__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-space-3);
+  flex-wrap: nowrap;
+}
+
+.ck-wsss-panel__stepper span {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  /* The label sat underneath the next/prev buttons at narrow widths. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ck-wsss-panel__stepper .ck-button {
+  flex: 0 0 auto;
+  padding: var(--ck-space-1) var(--ck-space-3);
+}
+
+.ck-wsss-panel__detail {
+  border-top: var(--ck-border-width) solid var(--ck-border-strong);
+  padding-top: var(--ck-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-3);
+}
+
+.ck-wsss-panel__detail h2 {
+  font-size: 1rem;
+}
+
+.ck-wsss-panel__detail h3 {
+  font-size: 0.9rem;
+}
+
+.ck-wsss-panel .ck-button {
+  font-size: 0.85rem;
+  padding: var(--ck-space-2) var(--ck-space-4);
+}
+
+/* -------------------------------------------------------------- status -- */
+
+.ck-facility-status {
+  grid-area: panel;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ck-space-3);
+  padding: var(--ck-space-6);
+  border-radius: var(--ck-radius);
+  background: color-mix(in srgb, var(--carbon-950) 88%, transparent);
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  color: var(--mist-200);
+  text-align: center;
+}
+
+.ck-facility-status__ring {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--steel-650);
+  border-top-color: var(--vision-cyan);
+  animation: ck-spin 1s linear infinite;
+}
+
+@keyframes ck-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------ settings -- */
+
+.ck-settings {
+  position: relative;
+}
+
+.ck-settings__panel {
+  position: absolute;
+  top: calc(100% + var(--ck-space-2));
+  right: 0;
+  min-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-3);
+  padding: var(--ck-space-4);
+  border-radius: var(--ck-radius);
+  background: var(--graphite-900);
+  border: var(--ck-border-width) solid var(--ck-border-strong);
+  color: var(--mist-200);
+  z-index: 2;
+}
+
+.ck-settings__option,
+.ck-settings__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ck-space-3);
+  font-size: 0.88rem;
+}
+
+/* --------------------------------------------------------------- touch -- */
+
+/*
+ * Two persistent thumb controls, and only on coarse pointers
+ * (interaction-contracts.md §4). Hidden by default so desktop never sees them.
+ */
+.ck-touch-controls {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  /*
+   * Phone gets three explicit rows. Sharing a grid area between the prompt,
+   * the panel and the thumb controls stacked them on top of each other, so the
+   * prompt sat behind the panel and the controls overlapped the scene.
+   */
+  .ck-facility-overlay {
+    grid-template-areas:
+      "prompt corner"
+      "panel  panel"
+      "touch  touch";
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .ck-touch-controls {
+    grid-area: touch;
+    align-self: end;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .ck-touch-stick,
+  .ck-touch-context {
+    pointer-events: auto;
+  }
+
+  .ck-touch-stick {
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--carbon-950) 55%, transparent);
+    border: var(--ck-border-width) solid var(--steel-650);
+    display: grid;
+    place-items: center;
+    touch-action: none;
+  }
+
+  .ck-touch-stick__knob {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--mist-200) 70%, transparent);
+    will-change: transform;
+  }
+
+  .ck-touch-context {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--vision-cyan) 22%, transparent);
+    border: 2px solid var(--vision-cyan);
+    color: var(--mist-200);
+    font-weight: 600;
+    touch-action: none;
+  }
+
+  /* The panel occupies the middle band, so it never covers the prompt above or
+     the thumb controls below. It scrolls within its own row. */
+  .ck-wsss-panel {
+    grid-area: panel;
+    align-self: stretch;
+    justify-self: stretch;
+    width: 100%;
+    max-height: 100%;
+    font-size: 0.85rem;
+  }
+
+  .ck-facility-overlay {
+    padding: var(--ck-space-3);
+  }
+}
+
+/* ------------------------------------------------------------ fallback -- */
+
+.ck-wsss-fallback__grid {
+  display: grid;
+  gap: var(--ck-space-4);
+}
+
+@media (min-width: 40rem) {
+  .ck-wsss-fallback__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ck-wsss-fallback__compare {
+  position: relative;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  overflow: hidden;
+  background: var(--carbon-950);
+}
+
+.ck-wsss-fallback__wipe-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ck-wsss-fallback__wipe-control {
+  width: 100%;
+}
+
+.ck-wsss-fallback__cell,
+.ck-wsss-fallback__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-space-2);
+}
+
+.ck-wsss-fallback__stage-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-space-2);
+}
+
+/* ------------------------------------------------------ reduced motion -- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-facility-status__ring {
+    animation: none;
+    border-top-color: var(--steel-650);
+  }
+}
+
+/* The in-app override must win over the OS preference, in both directions. */
+.ck-facility-stage[data-reduced-motion="true"] .ck-facility-status__ring {
+  animation: none;
+  border-top-color: var(--steel-650);
+}
